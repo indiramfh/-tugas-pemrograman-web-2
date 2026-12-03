@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Employee;
+use Database\Seeders\EmployeeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -25,6 +26,45 @@ test('employee factory creates a valid employee', function () {
     $this->assertModelExists($employee);
 });
 
+test('database seeding automatically fills employees up to one hundred', function () {
+    $this->seed();
+
+    $this->assertDatabaseCount('employees', 100);
+});
+
+test('employee seeding tops up existing data without exceeding one hundred', function () {
+    $employee = Employee::factory()->create([
+        'name' => 'John Doe',
+        'position' => 'Software Developer',
+    ]);
+
+    $this->seed(EmployeeSeeder::class);
+    $this->assertDatabaseCount('employees', 100);
+
+    $employee->refresh();
+    expect($employee->name)->not->toBe('John Doe');
+    expect($employee->position)->toBeIn([
+        'Staf Administrasi',
+        'Analis Data',
+        'Akuntan',
+        'Staf Keuangan',
+        'Pengembang Perangkat Lunak',
+        'Teknisi Jaringan',
+        'Analis Sistem',
+        'Staf Sumber Daya Manusia',
+        'Manajer Operasional',
+        'Petugas Layanan Pelanggan',
+        'Staf Pemasaran',
+        'Desainer Grafis',
+        'Koordinator Proyek',
+        'Pengawas Gudang',
+        'Analis Bisnis',
+    ]);
+
+    $this->seed(EmployeeSeeder::class);
+    $this->assertDatabaseCount('employees', 100);
+});
+
 test('employee list shows saved employee details', function () {
     $employee = Employee::factory()->create([
         'employee_number' => 'EMP-100',
@@ -36,6 +76,15 @@ test('employee list shows saved employee details', function () {
         ->assertSee($employee->employee_number)
         ->assertSee($employee->name)
         ->assertSee($employee->position);
+});
+
+test('employee list displays all employees without pagination and caps results at one hundred', function () {
+    Employee::factory()->count(101)->create();
+
+    $this->get(route('employees.index'))
+        ->assertOk()
+        ->assertViewHas('employees', fn ($employees) => $employees->count() === 100)
+        ->assertDontSee('pagination');
 });
 
 test('a new employee can be added from the form', function () {

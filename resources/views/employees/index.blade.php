@@ -23,7 +23,7 @@
             <tbody>
                 @forelse ($employees as $employee)
                     <tr>
-                        <th scope="row">{{ $employees->firstItem() + $loop->index }}</th>
+                        <th scope="row">{{ $loop->iteration }}</th>
                         <td>{{ $employee->employee_number }}</td>
                         <td>
                             <div class="fw-semibold">{{ $employee->name }}</div>
@@ -53,5 +53,4 @@
         </table>
     </div>
 
-    {{ $employees->links('pagination::bootstrap-5') }}
 </x-app>

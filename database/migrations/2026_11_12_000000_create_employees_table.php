@@ -8,15 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('employees', function (Blueprint $table) {
+        Schema::dropIfExists('karyawans');
+
+        Schema::create('karyawans', function (Blueprint $table) {
             $table->id();
-            $table->string('employee_number', 30)->unique();
+            $table->string('employee_number')->unique();
             $table->string('name');
-            $table->string('email')->nullable();
-            $table->string('phone', 30)->nullable();
-            $table->string('position', 100);
-            $table->string('department', 100);
-            $table->string('employment_status', 30);
+            $table->string('email')->unique();
+            $table->string('phone');
+            $table->string('position');
+            $table->string('department');
+            $table->string('employment_status');
             $table->date('joined_at');
             $table->timestamps();
         });
@@ -24,6 +26,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('employees');
+        Schema::dropIfExists('karyawans');
     }
 };

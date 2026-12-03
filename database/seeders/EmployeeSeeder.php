@@ -9,6 +9,24 @@ class EmployeeSeeder extends Seeder
 {
     public function run(): void
     {
-        Employee::factory()->count(10)->create();
+        $employees = Employee::query()->oldest()->limit(100)->get();
+
+        foreach ($employees as $employee) {
+            $indonesianData = Employee::factory()->make()->only([
+                'name',
+                'phone',
+                'position',
+                'department',
+                'employment_status',
+            ]);
+
+            $employee->update($indonesianData);
+        }
+
+        $remainingEmployees = 100 - $employees->count();
+
+        if ($remainingEmployees > 0) {
+            Employee::factory()->count($remainingEmployees)->create();
+        }
     }
 }

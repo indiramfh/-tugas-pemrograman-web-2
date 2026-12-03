@@ -13,7 +13,9 @@ class EmployeeController extends Controller
     public function index(): View
     {
         return view('employees.index', [
-            'employees' => Employee::latest()->paginate(10),
+            'employees' => Employee::latest()
+                ->limit(100)
+                ->get(),
         ]);
     }
 
