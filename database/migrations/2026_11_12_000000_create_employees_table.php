@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,14 +9,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::dropIfExists('karyawans');
-
-        Schema::create('karyawans', function (Blueprint $table) {
+        Schema::create('employees', function (Blueprint $table) {
             $table->id();
             $table->string('employee_number')->unique();
             $table->string('name');
-            $table->string('email')->unique();
-            $table->string('phone');
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
             $table->string('position');
             $table->string('department');
             $table->string('employment_status');
@@ -26,6 +25,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('karyawans');
+        Schema::dropIfExists('employees');
     }
 };

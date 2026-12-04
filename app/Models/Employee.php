@@ -12,6 +12,10 @@ class Employee extends Model
     protected $table = 'karyawans';
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'joined_at' => 'date',
+    ];
+
     public function departemen()
     {
         return $this->belongsTo(Departemen::class, 'departemen_id');

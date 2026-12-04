@@ -14,4 +14,6 @@ Route::put('/employees/{employee}', [EmployeeController::class, 'update'])->name
 Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
 Route::get('/departemen', [DepartemenController::class, 'index']);
 
+Route::get('/departemen/create', [DepartemenController::class, 'create']);
+Route::post('/departemen', [DepartemenController::class, 'store']);
 
