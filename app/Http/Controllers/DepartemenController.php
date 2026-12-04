@@ -30,4 +30,22 @@ class DepartemenController extends Controller
 
         return redirect('/departemen')->with('success', 'Data Departemen berhasil ditambahkan!');
     }
+    public function edit(Departemen $departemen)
+    {
+        return view('departemen.edit', compact('departemen'));
+    }
+
+    public function update(Request $request, Departemen $departemen)
+    {
+        $validated = $request->validate([
+            'kode_departemen' => 'required|unique:departemens,kode_departemen,' . $departemen->id,
+            'nama_departemen' => 'required',
+            'lokasi' => 'required',
+            'kepala_departemen' => 'required',
+        ]);
+
+        $departemen->update($validated);
+
+        return redirect('/departemen')->with('success', 'Data Departemen berhasil diubah!');
+    }
 }

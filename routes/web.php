@@ -16,4 +16,5 @@ Route::get('/departemen', [DepartemenController::class, 'index']);
 
 Route::get('/departemen/create', [DepartemenController::class, 'create']);
 Route::post('/departemen', [DepartemenController::class, 'store']);
-
+Route::get('/departemen/{departemen}/edit', [DepartemenController::class, 'edit']);
+Route::put('/departemen/{departemen}', [DepartemenController::class, 'update']);
