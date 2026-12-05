@@ -37,6 +37,26 @@
                     <td>{{ $item->nama_departemen }}</td>
                     <td>{{ $item->lokasi }}</td>
                     <td>{{ $item->kepala_departemen }}</td>
+
+                    <tbody>
+    @foreach($departemens as $index => $item)
+    <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ $item->kode_departemen }}</td>
+        <td>{{ $item->nama_departemen }}</td>
+        <td>{{ $item->lokasi }}</td>
+        <td>{{ $item->kepala_departemen }}</td>
+        
+        <!-- SIMPAN KODE TOMBOL AKSI DI SINI -->
+        <td>
+            <a href="/departemen/{{ $item->id }}/edit">Edit</a>
+            
+            <form action="/departemen/{{ $item->id }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" style="color: red; background: none; border: none; cursor: pointer;">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
                 @endforeach
             </tbody>

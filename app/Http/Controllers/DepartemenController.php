@@ -48,4 +48,10 @@ class DepartemenController extends Controller
 
         return redirect('/departemen')->with('success', 'Data Departemen berhasil diubah!');
     }
+    public function destroy(Departemen $departemen)
+    {
+        $departemen->delete();
+
+        return redirect('/departemen')->with('success', 'Data Departemen berhasil dihapus!');
+    }
 }
