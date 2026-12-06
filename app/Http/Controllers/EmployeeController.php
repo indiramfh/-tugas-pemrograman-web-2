@@ -3,74 +3,74 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Departemen;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class EmployeeController extends Controller
 {
-    public function index(): View
+    public function index()
     {
-        return view('employees.index', [
-            'employees' => Employee::latest()
-                ->limit(100)
-                ->get(),
+        $employees = Employee::with('departemen')->get();
+        return view('employees.index', compact('employees'));
+    }
+
+    public function create()
+    {
+        $departemens = Departemen::all();
+        return view('employees.create', compact('departemens'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'departemen_id' => 'required',
+            'nip' => 'required|unique:karyawans',
+            'nama' => 'required',
+            'jabatan' => 'required',
+            'departemen' => 'required',
+            'status' => 'required',
+            'email' => 'required|email',
+            'telepon' => 'required',
         ]);
+
+        Employee::create($validated);
+
+        return redirect('/employees')->with('success', 'Data Karyawan berhasil ditambahkan!');
     }
 
-    public function create(): View
+    public function show(Employee $employee)
     {
-        return view('employees.create');
+        return view('employees.show', compact('employee'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function edit(Employee $employee)
     {
-        Employee::create($this->validatedData($request));
-
-        return to_route('employees.index')->with('success', 'Data karyawan berhasil ditambahkan.');
+        $departemens = Departemen::all();
+        return view('employees.edit', compact('employee', 'departemens'));
     }
 
-    public function edit(Employee $employee): View
+    public function update(Request $request, Employee $employee)
     {
-        return view('employees.edit', compact('employee'));
+        $validated = $request->validate([
+            'departemen_id' => 'required',
+            'nip' => 'required|unique:karyawans,nip,' . $employee->id,
+            'nama' => 'required',
+            'jabatan' => 'required',
+            'departemen' => 'required',
+            'status' => 'required',
+            'email' => 'required|email',
+            'telepon' => 'required',
+        ]);
+
+        $employee->update($validated);
+
+        return redirect('/employees')->with('success', 'Data Karyawan berhasil diubah!');
     }
 
-    public function update(Request $request, Employee $employee): RedirectResponse
-    {
-        $employee->update($this->validatedData($request, $employee));
-
-        return to_route('employees.index')->with('success', 'Data karyawan berhasil diperbarui.');
-    }
-
-    public function destroy(Employee $employee): RedirectResponse
+    public function destroy(Employee $employee)
     {
         $employee->delete();
 
-        return to_route('employees.index')->with('success', 'Data karyawan berhasil dihapus.');
-    }
-
-    private function validatedData(Request $request, ?Employee $employee = null): array
-    {
-        return $request->validate([
-            'employee_number' => ['required', 'string', 'max:30', Rule::unique('employees')->ignore($employee?->getKey())],
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['nullable', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30'],
-            'position' => ['required', 'string', 'max:100'],
-            'department' => ['required', 'string', 'max:100'],
-            'employment_status' => ['required', Rule::in(['Aktif', 'Kontrak', 'Masa Percobaan', 'Nonaktif'])],
-            'joined_at' => ['required', 'date'],
-        ], [
-            'employee_number.required' => 'NIP wajib diisi.',
-            'employee_number.unique' => 'NIP sudah digunakan.',
-            'name.required' => 'Nama karyawan wajib diisi.',
-            'email.email' => 'Alamat email tidak valid.',
-            'position.required' => 'Jabatan wajib diisi.',
-            'department.required' => 'Departemen wajib diisi.',
-            'employment_status.required' => 'Status karyawan wajib dipilih.',
-            'joined_at.required' => 'Tanggal masuk wajib diisi.',
-            'joined_at.date' => 'Tanggal masuk tidak valid.',
-        ]);
+        return redirect('/employees')->with('success', 'Data Karyawan berhasil dihapus!');
     }
 }

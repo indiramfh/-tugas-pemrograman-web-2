@@ -17,24 +17,26 @@
                     <th scope="col">Jabatan</th>
                     <th scope="col">Departemen</th>
                     <th scope="col">Status</th>
-                    <th scope="col">Aksi</th>
+                    <th scope="col" style="width: 180px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($employees as $employee)
                     <tr>
                         <th scope="row">{{ $loop->iteration }}</th>
-                        <td>{{ $employee->employee_number }}</td>
+                        <td>{{ $employee->nip }}</td>
                         <td>
-                            <div class="fw-semibold">{{ $employee->name }}</div>
+                            <div class="fw-semibold">{{ $employee->nama }}</div>
                             @if ($employee->email)
                                 <small class="text-body-secondary">{{ $employee->email }}</small>
                             @endif
                         </td>
-                        <td>{{ $employee->position }}</td>
-                        <td>{{ $employee->department }}</td>
-                        <td>{{ $employee->employment_status }}</td>
+                        <td>{{ $employee->jabatan }}</td>
+                        <!-- Menampilkan nama departemen dari relasi Eloquent -->
+                        <td>{{ $employee->departemen ? $employee->departemen->nama_departemen : '-' }}</td>
+                        <td>{{ $employee->status }}</td>
                         <td>
+                            <a class="btn btn-info btn-sm text-white" href="{{ route('employees.show', $employee) }}" role="button">Detail</a>
                             <a class="btn btn-warning btn-sm" href="{{ route('employees.edit', $employee) }}" role="button">Edit</a>
                             <form method="POST" action="{{ route('employees.destroy', $employee) }}" class="d-inline">
                                 @csrf
