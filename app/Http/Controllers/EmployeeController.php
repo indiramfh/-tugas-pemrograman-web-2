@@ -23,11 +23,10 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'departemen_id' => 'required',
-            'nip' => 'required|unique:karyawans',
+            'departemen_id' => 'required|exists:departemens,id',
+            'nip' => 'required',
             'nama' => 'required',
             'jabatan' => 'required',
-            'departemen' => 'required',
             'status' => 'required',
             'email' => 'required|email',
             'telepon' => 'required',
@@ -52,11 +51,10 @@ class EmployeeController extends Controller
     public function update(Request $request, Employee $employee)
     {
         $validated = $request->validate([
-            'departemen_id' => 'required',
-            'nip' => 'required|unique:karyawans,nip,' . $employee->id,
+            'departemen_id' => 'required|exists:departemens,id',
+            'nip' => 'required',
             'nama' => 'required',
             'jabatan' => 'required',
-            'departemen' => 'required',
             'status' => 'required',
             'email' => 'required|email',
             'telepon' => 'required',

@@ -9,15 +9,11 @@ class Employee extends Model
 {
     use HasFactory;
 
-    protected $table = 'karyawans';
+    protected $table = 'employees';
+
     protected $guarded = ['id'];
 
     protected $casts = [
         'joined_at' => 'date',
     ];
-
-    public function departemen()
-    {
-        return $this->belongsTo(Departemen::class, 'departemen_id');
-    }
 }
