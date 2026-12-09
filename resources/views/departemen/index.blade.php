@@ -1,66 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Departemen</title>
-    <!-- CSS Bootstrap agar tampilannya rapi -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-4">
-        <h2>Data Departemen</h2>
-        
-        <!-- Tombol Tambah Departemen -->
-        <a href="/departemen/create" class="btn btn-primary mb-3">Tambah Departemen</a>
+<x-app>
+    <x-slot:title>Data Departemen</x-slot:title>
 
-        <table class="table table-bordered">
-            <thead>
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+    @endif
+
+    <a class="btn btn-primary mb-3" href="{{ route('departemen.create') }}" role="button">Tambah Departemen</a>
+
+    <div class="table-responsive">
+        <table class="table table-bordered border-dark table-hover align-middle">
+            <thead class="table-light">
                 <tr>
-                    <th>No</th>
-                    <th>Kode Departemen</th>
-                    <th>Nama Departemen</th>
-                    <th>Lokasi</th>
-                    <th>Kepala Departemen</th>
-
-                    <td>
-                        <a href="/departemen/{{ $item->id }}/edit">Edit</a>
-                    </td>
-
+                    <th scope="col">#</th>
+                    <th scope="col">Kode</th>
+                    <th scope="col">Nama Departemen</th>
+                    <th scope="col">Lokasi</th>
+                    <th scope="col">Kepala Departemen</th>
+                    <th scope="col" style="width: 180px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($departemens as $index => $item)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ $item->kode_departemen }}</td>
-                    <td>{{ $item->nama_departemen }}</td>
-                    <td>{{ $item->lokasi }}</td>
-                    <td>{{ $item->kepala_departemen }}</td>
-
-                    <tbody>
-    @foreach($departemens as $index => $item)
-    <tr>
-        <td>{{ $index + 1 }}</td>
-        <td>{{ $item->kode_departemen }}</td>
-        <td>{{ $item->nama_departemen }}</td>
-        <td>{{ $item->lokasi }}</td>
-        <td>{{ $item->kepala_departemen }}</td>
-        
-        <!-- SIMPAN KODE TOMBOL AKSI DI SINI -->
-        <td>
-            <a href="/departemen/{{ $item->id }}/edit">Edit</a>
-            
-            <form action="/departemen/{{ $item->id }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                @csrf
-                @method('DELETE')
-                <button type="submit" style="color: red; background: none; border: none; cursor: pointer;">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-                @endforeach
+                @forelse ($departemens as $dept)
+                    <tr>
+                        <th scope="row">{{ $loop->iteration }}</th>
+                        <td>{{ $dept->kode }}</td>
+                        <td>{{ $dept->nama_departemen }}</td>
+                        <td>{{ $dept->lokasi }}</td>
+                        <td>{{ $dept->kepala }}</td>
+                        <td>
+                            <a class="btn btn-info btn-sm text-white" href="{{ route('departemen.show', $dept) }}" role="button">Detail</a>
+                            <a class="btn btn-warning btn-sm" href="{{ route('departemen.edit', $dept) }}" role="button">Edit</a>
+                            <form method="POST" action="{{ route('departemen.destroy', $dept) }}" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Hapus departemen ini?')">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="py-4 text-center text-body-secondary">Belum ada data departemen.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-</body>
-</html>
+</x-app>

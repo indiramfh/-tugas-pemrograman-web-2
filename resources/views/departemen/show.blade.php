@@ -1,23 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Departemen</title>
-</head>
-<body>
-    <div class="container mt-4" style="padding: 20px;">
-        <h2>Detail Data Departemen</h2>
-        <hr>
-        <p><strong>ID:</strong> {{ $departemen->id }}</p>
-        <p><strong>Kode Departemen:</strong> {{ $departemen->kode_departemen }}</p>
-        <p><strong>Nama Departemen:</strong> {{ $departemen->nama_departemen }}</p>
-        <p><strong>Lokasi:</strong> {{ $departemen->lokasi }}</p>
-        <p><strong>Kepala Departemen:</strong> {{ $departemen->kepala_departemen }}</p>
-        <p><strong>Dibuat Pada:</strong> {{ $departemen->created_at }}</p>
-        
-        <br>
-        <a href="/departemen" style="padding: 5px 10px; background: gray; color: white; text-decoration: none;">Kembali</a>
+<x-app>
+    <x-slot:title>Detail Departemen</x-slot:title>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Detail Informasi Departemen</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th style="width: 200px;">Kode Departemen</th>
+                    <td>{{ $departemen->kode }}</td>
+                </tr>
+                <tr>
+                    <th>Nama Departemen</th>
+                    <td>{{ $departemen->nama_departemen }}</td>
+                </tr>
+                <tr>
+                    <th>Lokasi</th>
+                    <td>{{ $departemen->lokasi }}</td>
+                </tr>
+                <tr>
+                    <th>Kepala Departemen</th>
+                    <td>{{ $departemen->kepala }}</td>
+                </tr>
+            </table>
+
+            <a href="{{ route('departemen.index') }}" class="btn btn-secondary">Kembali</a>
+        </div>
     </div>
-</body>
-</html>
+</x-app>
